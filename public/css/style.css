@@ -1,0 +1,1093 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600&display=swap');
+
+:root {
+    --main-color: #443;
+    --border-radius: 95% 4% 97% 5% / 4% 94% 3% 95%;
+    --border-radius-hover: 4% 95% 6% 95% / 95% 4% 92% 5%;
+    --border: .2rem solid var(--main-color);
+    --border-hover: .2rem dashed var(--main-color);
+    --header-height: 7rem; /* sesuaikan jika header lebih pendek/panjang */
+}
+
+* {
+    font-family: "Cormorant Garamond", serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    text-decoration: none;
+    text-transform: capitalize;
+    transition: all .2s linear;
+}
+
+.logo img {
+    width: 3rem;
+    object-fit: cover;
+    vertical-align: middle;
+}
+
+html {
+    font-size: 12px;
+    overflow-x: hidden;
+    scroll-padding-top: var(--header-height);
+    scroll-behavior: smooth;
+}
+
+input, textarea, select, button {
+    font-size: 0.9rem;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: inherit;
+    color: var(--main-color);
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: 3rem;
+    line-height: 1.2;
+    color: var(--main-color);
+}
+
+h2, h3, h4, h5, h6 {
+    font-size: inherit;
+}
+
+p {
+    font-size: 1rem; /* Ukuran paragraf lebih kecil */
+    line-height: 1.5;
+    text-align: center;
+    color: #555;
+}
+
+section {
+    padding: 6rem 0;
+}
+
+.heading {
+    font-size: 8rem; 
+    text-transform: uppercase;
+    color: transparent;
+    -webkit-text-stroke: .05rem var(--main-color);
+    letter-spacing: .2rem;
+    text-align: center;
+    pointer-events: none;
+    position: relative;
+}
+
+.heading span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    color: var(--main-color);
+    font-size: 3rem;
+}
+
+/* Custom Button */
+.btn {
+    display: inline-block;
+    padding: .9rem 1.5rem;
+    border: var(--border);
+    border-radius: var(--border-radius);
+    color: var(--main-color);
+    background: none;
+    cursor: pointer;
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    text-transform: capitalize;
+}
+
+.btn:hover {
+    border-radius: var(--border-radius-hover);
+    border: var(--border-hover);
+}
+
+/* Aturan untuk link */
+a {
+    font-size: 1rem; /* Ukuran font lebih kecil dan proporsional */
+    text-decoration: none; /* Hilangkan garis bawah */
+    color: var(--main-color); /* Warna sesuai tema */
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #c9b189; /* Warna saat hover */
+    text-decoration: underline; /* Tambahkan garis bawah saat hover */
+}
+
+/* HEADER */
+.header {
+    position: relative; /* ADDED: agar .navbar-collapse absolute diposisikan relatif ke header */
+    z-index: 1100;      /* ADDED: pastikan menu collapse tampil di atas konten */
+    background: #fff;
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .1);
+    padding: 1rem 0;
+}
+
+.header.fixed-top {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1100;
+    background: #fff;
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.08);
+}
+
+.header .navbar-brand.logo {
+    color: var(--main-color);
+    font-size: 2.3rem !important;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Perbaikan gambar logo agar tidak terpotong */
+.header .navbar-brand.logo img {
+    width: 3rem; /* Ukuran tetap */
+    height: auto; /* Sesuaikan tinggi secara proporsional */
+    object-fit: contain; /* Pastikan gambar tidak terpotong */
+    overflow: hidden; /* Hindari elemen yang keluar */
+    vertical-align: middle;
+}
+
+.header .navbar-nav {
+    flex-direction: column;
+    align-items: center;
+}
+
+.header .navbar-nav .nav-link {
+    font-size: 1.2rem;
+    margin: 0.5rem 0;
+    color: var(--main-color) !important;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.header .navbar-nav .nav-link:hover {
+    color: #c9b189 !important;
+    transform: translateY(-2px);
+}
+
+/* Custom button in header */
+.header .btn {
+    display: none;
+}
+
+/* Hamburger menu hanya muncul di mobile */
+#menu-btn {
+    display: none; /* Default: sembunyikan */
+}
+
+@media (max-width: 991px) {
+    #menu-btn {
+        display: block; /* Tampilkan hanya di mobile */
+        font-size: 2rem;
+        color: var(--main-color);
+        cursor: pointer;
+        background: none;
+        border: none;
+    }
+
+    /* default collapse for non-fixed headers (admin) */
+    .header .navbar-collapse {
+        display: none;
+        padding: .5rem 1rem;
+        transition: all .18s ease;
+    }
+
+    /* fixed header (front page) gets absolute dropdown behavior */
+    .header.fixed-top .navbar-collapse {
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        right: 0;
+        z-index: 1099;
+        border-radius: 0 0 .5rem .5rem;
+        box-shadow: 0 .6rem 1.4rem rgba(0,0,0,0.12);
+    }
+
+    /* support both our custom .active toggle and Bootstrap's .show */
+    .header .navbar-collapse.show,
+    .header .navbar-collapse.active {
+        display: block !important;
+    }
+
+    /* background according to navbar theme */
+    .header .navbar.navbar-dark .navbar-collapse { background: rgba(0,0,0,0.95); }
+    .header .navbar:not(.navbar-dark) .navbar-collapse { background: #fff; }
+
+    /* stack links vertically and add spacing */
+    .header .navbar-collapse .navbar-nav {
+        flex-direction: column;
+        gap: .35rem;
+        padding: .5rem 0;
+    }
+    .header .navbar-collapse .nav-link { padding: .6rem 1rem; }
+
+    /* ensure toggler is visible */
+    .header .navbar-toggler { display: inline-flex !important; }
+}
+
+/* ensure toggler visible and collapsed menu works on small screens */
+@media (max-width: 991px) {
+    /* show the custom menu button */
+    #menu-btn {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        background: transparent;
+        font-size: 1.4rem;
+        color: var(--main-color);
+    }
+
+    /* collapsed menu hidden by default (use .show or .active to display) */
+    .header .navbar-collapse {
+        display: none !important;
+        position: absolute;
+        top: calc(var(--header-height) - 1rem);
+        left: 0;
+        right: 0;
+        background: #fff;
+        padding: 1rem;
+        z-index: 1200;
+        box-shadow: 0 .5rem 1rem rgba(0,0,0,.08);
+    }
+
+    .header .navbar-collapse.show,
+    .header .navbar-collapse.active {
+        display: block !important;
+    }
+
+    /* make sure header collapse links stack nicely */
+    .header .navbar-collapse .navbar-nav {
+        flex-direction: column;
+        gap: .5rem;
+    }
+}
+
+.header .navbar-collapse.active {
+    display: block;
+}
+
+/* Navbar toggler customization */
+.navbar-toggler {
+    border: none;
+    padding: 0.25rem 0.5rem;
+}
+
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+
+/* Fly to cart animation (cloned image styles) */
+.fly-image {
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 .6rem 1.2rem rgba(0,0,0,0.22);
+    will-change: transform, opacity;
+    transition: transform .8s cubic-bezier(.2,.8,.2,1), opacity .8s;
+    pointer-events: none;
+}
+
+/* ensure cart icon is ready for micro animations */
+.header .fa-shopping-cart {
+    will-change: transform;
+}
+
+/* HOME */
+.home {
+    min-height: 100vh;
+    padding-top: 12rem;
+    background: url(../images/home-bg.jpg) no-repeat center/cover;
+}
+
+.home .content h3 {
+    font-size: 3rem; /* Ukuran heading di Home */
+    color: var(--main-color);
+    text-transform: uppercase;
+}
+
+.home .image {
+    padding-top: 3rem;
+}
+
+.home .image img {
+    height: 35rem;
+    animation: float 4s linear infinite;
+    margin-top: 2rem;
+}
+
+.home-image-container {
+    padding-top: 4rem;
+    position: relative;
+}
+
+.home .col-lg-6:last-child {
+    padding-top: 3rem;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0rem); }
+    50% { transform: translateY(-7rem); }
+}
+
+.home .image-slider img {
+    height: 9rem;
+    margin: 0 .5rem;
+    cursor: pointer;
+    margin-top: 5rem;
+}
+
+.home .image-slider img:hover {
+    transform: translateY(-2rem);
+}
+
+/* ABOUT */
+.about {
+    position: relative;
+    overflow: visible;
+}
+
+.about::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 35%;
+    transform: translate(-50%, -35%);
+    width: 48vw;
+    height: 48vw;
+    max-width: 560px;
+    max-height: 560px;
+    background: url('../images/qavi-logo-1.png') no-repeat center/contain;
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.about .image img {
+    width: 20rem;
+    height: 20rem;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 .6rem 1.2rem rgba(0,0,0,0.12);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.about .image img:hover {
+    transform: scale(1.04);
+    box-shadow: 0 .8rem 1.6rem rgba(0,0,0,0.15);
+}
+
+.about .content .title {
+    font-size: 2rem; /* Ukuran judul di About */
+    color: var(--main-color);
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.about .content p {
+    font-size: 1rem; /* Ukuran paragraf di About */
+    line-height: 1.5;
+    color: #555;
+    margin-bottom: 1.5rem;
+}
+
+/* MENU */
+.menu {
+    background: #e9e7e5;
+    position: relative;
+    overflow: visible;
+}
+
+.menu::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 55vw;
+    height: 55vw;
+    max-width: 700px;
+    max-height: 700px;
+    background: url('../images/qavi-logo-1.png') no-repeat center/contain;
+    opacity: 0.08;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.menu-tabs {
+    margin: 3rem auto 4rem;
+    position: relative;
+    z-index: 2;
+}
+
+.tab-btn {
+    background: transparent;
+    color: #3a3a2e;
+    border: 2px solid #3a3a2e;
+    padding: 0.6rem 1.4rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 1.95rem;
+    transition: all .3s ease;
+}
+
+.tab-btn:hover,
+.tab-btn.active {
+    background: linear-gradient(135deg, #c9b189 0%, #d4c4a8 100%);
+    border-color: #c9b189;
+    color: #fff;
+}
+
+/* Menu Box */
+.menu .box-container .box {
+    background: linear-gradient(135deg, #c9b189 0%, #d4c4a8 100%);
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    padding: 2rem;
+    box-shadow: 0 .5rem 1.5rem rgba(0,0,0,0.08);
+    transition: all .3s ease;
+    cursor: pointer;
+    text-decoration: none;
+    color: #3a3a2e;
+    gap: 1.5rem;
+    height: 100%;
+    min-height: 200px;
+    position: relative;
+}
+
+.menu .box-container .box .content {
+    flex: 1;
+    padding-right: 100px;
+}
+
+.menu .box-container .box .content .price {
+    background: linear-gradient(180deg, #2fa84f 0%, #2d8a2f 100%);
+    color: #fff;
+    font-weight: 700;
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 2px;
+    flex-shrink: 0;
+    box-shadow: 0 .8rem 1.6rem rgba(45,138,47,0.12);
+    margin-left: auto;
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 2px solid rgba(255,255,255,0.06);
+    z-index: 3;
+    padding: 6px;
+}
+
+.menu .box-container .box .content .price .currency {
+    font-size: .7rem;
+    opacity: .95;
+    display: block;
+    line-height: 1;
+}
+
+.menu .box-container .box .content .price .price-number {
+    font-size: 1.15rem;
+    line-height: 1;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .menu .box-container .box .content .price {
+        width: 64px;
+        height: 64px;
+        right: 12px;
+    }
+    .menu .box-container .box .content .price .price-number { font-size: 1rem; }
+    .menu .box-container .box .content .price .currency { font-size: .65rem; }
+}
+
+.menu .box-container .box .content h3 {
+    font-size: 1.5rem; /* Ukuran nama produk di Menu */
+    color: #3a3a2e;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.menu .box-container .box .content p {
+    font-size: 1rem; /* Ukuran deskripsi produk di Menu */
+    color: #666;
+    margin: 0;
+    line-height: 1.3;
+    display: block;
+}
+
+.menu .box-container .box img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 4px solid rgba(255,255,255,0.4);
+    transition: transform .3s ease;
+}
+
+.menu .box-container .box:hover img {
+    transform: scale(1.08);
+}
+
+.menu .box-container .box:hover {
+    transform: translateY(-0.6rem);
+    box-shadow: 0 .8rem 2rem rgba(0,0,0,0.12);
+}
+
+/* Cart table product thumbnail */
+.table .cart-thumb-wrap {
+    width: 96px;
+    height: 96px;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 4px solid rgba(255,255,255,0.4);
+    box-shadow: 0 .6rem 1.2rem rgba(0,0,0,0.08);
+    background-color: #fff;
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
+.table .cart-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 50%;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .table .cart-thumb-wrap { width: 80px; height: 80px; }
+}
+@media (max-width: 768px) {
+    .table .cart-thumb-wrap { width: 48px; height: 48px; }
+}
+
+/* Price styling */
+.price-display {
+    font-family: 'Poppins', sans-serif;
+    display: inline-flex;
+    align-items: baseline;
+    gap: .4rem;
+    color: var(--main-color);
+    font-size: 1rem;
+    margin: 0;
+    white-space: nowrap;
+}
+.price-display .currency {
+    font-size: .85rem;
+    color: #8b7b63;
+    opacity: .9;
+}
+.price-display .price-number {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--main-color);
+    background: rgba(68,68,51,0.06);
+    padding: .18rem .5rem;
+    border-radius: .35rem;
+    border: 1px solid rgba(68,68,51,0.08);
+}
+@media (max-width: 768px) {
+    .price-display { font-size: 0.95rem; }
+    .price-display .price-number { font-size: 1rem; }
+}
+
+/* REVIEW */
+.review {
+    background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+    padding: 5rem 2rem;
+}
+
+.review .heading {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.review-slider {
+    width: 100%;
+}
+
+/* Review Container - Perbaikan */
+.review-container {
+    width: 100%;
+}
+
+.review-container .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    margin: 0 !important;
+}
+
+.review-container .row > div {
+    flex: 0 1 calc(50% - 1rem) !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+}
+
+@media (max-width: 768px) {
+    .review-container .row > div {
+        flex: 0 1 100% !important;
+    }
+}
+
+/* Review Item Visibility */
+.review-item {
+    transition: all 0.3s ease;
+}
+
+.review-item.hidden-review {
+    display: none !important;
+}
+
+.review-item.hidden-review.show {
+    display: block !important;
+    animation: fadeInReview 0.5s ease-in;
+}
+
+@keyframes fadeInReview {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Show More Button */
+#showMoreBtn {
+    border-color: #ffc107;
+    color: --main-color;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+}
+
+#showMoreBtn:hover {
+    background-color: #ffc107;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+}
+
+#showMoreBtn.collapsed {
+    display: none !important;
+}
+
+/* Review Box Styling */
+.review-container .box {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.review-container .box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Urutan konten: Nama (1), Komentar (2), Bintang (3) */
+.review-container .box h3 {
+    color: #333;
+    font-size: 2.3rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    order: 1;
+    margin: 0 0 1.5rem 0;
+}
+
+.review-container .box p {
+    font-size: 2.1rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    color: #666;
+    font-style: italic;
+    order: 2;
+    margin: 0 0 1.5rem 0;
+}
+
+.review-container .box .stars {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 0.3rem;
+    font-size: 1.5rem;
+    order: 3;
+}
+
+.review-container .box .stars i {
+    margin: 0;
+}
+
+/* Rating stars styling - PERBAIKAN */
+.rating-stars {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-direction: row-reverse; /* REVERSE agar urutan benar: 5 kanan, 1 kiri */
+}
+
+.rating-stars input[type="radio"] {
+    display: none;
+}
+
+.rating-stars label {
+    font-size: 2rem;
+    color: #ccc;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+/* Logika yang BENAR untuk rating stars */
+.rating-stars input[type="radio"]:checked ~ label {
+    color: #ffc107;
+}
+
+.rating-stars label:hover,
+.rating-stars label:hover ~ label {
+    color: #ffc107;
+}
+
+.rating-stars input[type="radio"]:checked + label,
+.rating-stars input[type="radio"]:checked + label ~ label {
+    color: #ffc107;
+}
+
+/* Styling untuk form */
+.review-form {
+    max-width: 100%;
+    margin: 0 auto;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.review-form input,
+.review-form textarea {
+    font-size: 1.6rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+.review-form button {
+    font-size: 1.8rem;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.review-form button:hover {
+    background-color: #e0a800;
+}
+
+/* Styling untuk form */
+.review-form-wrapper {
+    max-width: 100%;
+    margin: 0 auto;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.review-form-wrapper .form-label {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.8rem;
+}
+
+.review-form-wrapper .form-control {
+    font-size: 1.2rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 0.9rem;
+    line-height: 1.5;
+}
+
+.review-form-wrapper .form-control::placeholder {
+    font-size: 1.1rem;
+    color: #999;
+}
+
+.review-form-wrapper .form-control:focus {
+    border-color: #ffc107;
+    box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25);
+}
+
+.review-form-wrapper button {
+    font-size: 1.3rem;
+    font-weight: bold;
+    padding: 0.9rem 1.5rem;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.review-form-wrapper button:hover {
+    background-color: #e0a800;
+}
+
+/* Non-capitalized input text */
+input[type="text"], input[type="password"], textarea {
+    text-transform: none;
+}
+
+/* Non-capitalized input text khusus untuk email */
+input[type="email"] {
+    text-transform: none !important;
+}
+
+/* Pastikan elemen input memiliki ukuran font yang cukup besar */
+input, textarea, select, button {
+    font-size: 1rem; /* Ukuran font untuk elemen input */
+}
+
+/* BOOK */
+.book {
+    background: url(../images/book-bg.jpg) center/cover;
+    text-align: center;
+}
+
+/* LOCATION PAGE STYLES */
+.location {
+    background: #f8f9fa;
+}
+
+.location .heading {
+    margin-bottom: 1rem;
+}
+
+.icon-container {
+    transition: transform 0.3s ease;
+}
+
+.icon-container:hover {
+    transform: scale(1.1);
+}
+
+.map-container iframe {
+    border-radius: 0 0 0.375rem 0.375rem;
+}
+
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important;
+}
+
+/* Hover effects for links */
+.hover-text-warning:hover {
+    color: #ffc107 !important;
+    padding-left: 5px;
+    transition: all 0.3s ease;
+}
+
+/* Button styles */
+.btn-warning {
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: #000;
+    font-weight: 600;
+}
+
+.btn-warning:hover {
+    background-color: #e0a800;
+    border-color: #e0a800;
+    transform: translateY(-2px);
+}
+
+.no-capitalize {
+    text-transform: none !important;
+}
+
+.large-font {
+    font-size: 2rem; /* Sesuaikan ukuran font */
+}
+
+/* Heading */
+h2 {
+    font-size: 1.8rem; /* Ukuran heading lebih kecil */
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+/* Form */
+form {
+    font-size: 1rem; /* Ukuran font untuk elemen form */
+}
+
+form .form-label {
+    font-size: 1rem; /* Ukuran label form */
+    font-weight: 500;
+}
+
+form .form-control {
+    font-size: 1rem; /* Ukuran input form */
+    padding: 0.8rem;
+}
+
+form button {
+    font-size: 1.2rem; /* Ukuran tombol lebih besar */
+    font-weight: bold;
+    padding: 0.8rem 1.5rem;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+form button:hover {
+    background-color: #e0a800;
+}
+
+/* Heading di Dashboard */
+.dashboard h3 {
+    font-size: 2rem; /* Ukuran heading lebih besar */
+    font-weight: bold;
+    text-align: center;
+    color: var(--main-color);
+}
+
+/* Paragraf di Dashboard */
+.dashboard .alert h4 {
+    font-size: 1.5rem; /* Ukuran paragraf lebih besar */
+    line-height: 1.6;
+    text-align: center;
+    color: #555;
+}
+
+/* RESPONSIVE */
+@media (max-width: 991px) {
+    html { font-size: 55%; }
+    .header { padding: 1rem; }
+    section { padding: 4rem 0; }
+}
+
+@media (max-width: 768px) {
+    .heading { font-size: 6rem; }
+    .heading span { font-size: 2.3rem; }
+    
+    #menu-btn { display: block; }
+    
+    .header .navbar { 
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #fff;
+        clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+    }
+    
+    .header .navbar.active { 
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); 
+    }
+    
+    .home .content h3 { font-size: 4rem; }
+    
+    .menu .box-container .box {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem;
+        gap: 1rem;
+    }
+    
+    .menu .box-container .box img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .menu .box-container .box .content .price {
+        margin-left: 0;
+        margin-top: 1rem;
+    }
+    
+    .menu .box-container .box .content {
+        margin-right: 0;
+    }
+
+    .location .card-body {
+        padding: 1.5rem !important;
+    }
+    
+    .location .btn-lg {
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 450px) {
+    html { font-size: 50%; }
+    .home .image img { 
+        height: auto; 
+        width: 100%; 
+    }
+}
+
+/* Navigasi versi desktop */
+@media (min-width: 992px) {
+    .header .navbar-collapse {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .header .navbar-nav {
+        flex-direction: row;
+        gap: 2rem;
+    }
+
+    .header .navbar-nav .nav-link {
+        font-size: 1.2rem;
+        color: var(--main-color);
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+
+    .header .navbar-nav .nav-link:hover {
+        color: #c9b189;
+    }
+
+    .header .btn {
+        display: inline-block;
+    }
+}
+
+/* Beri ruang pada konten agar tidak tertutup header */
+.has-fixed-header {
+    padding-top: var(--header-height);
+}
